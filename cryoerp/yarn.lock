@@ -1288,7 +1288,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mikro-orm/core@npm:^6.0.0":
+"@mikro-orm/core@npm:6.6.9":
   version: 6.6.9
   resolution: "@mikro-orm/core@npm:6.6.9"
   dependencies:
@@ -1326,7 +1326,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mikro-orm/migrations@npm:^6.0.0":
+"@mikro-orm/migrations@npm:6.6.9":
   version: 6.6.9
   resolution: "@mikro-orm/migrations@npm:6.6.9"
   dependencies:
@@ -1339,7 +1339,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mikro-orm/nestjs@npm:^6.0.0":
+"@mikro-orm/nestjs@npm:6.1.2":
   version: 6.1.2
   resolution: "@mikro-orm/nestjs@npm:6.1.2"
   peerDependencies:
@@ -1350,7 +1350,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mikro-orm/postgresql@npm:^6.0.0":
+"@mikro-orm/postgresql@npm:6.6.9":
   version: 6.6.9
   resolution: "@mikro-orm/postgresql@npm:6.6.9"
   dependencies:
@@ -1474,6 +1474,23 @@ __metadata:
     "@nestjs/websockets":
       optional: true
   checksum: 10c0/1bbd899da0bd1cdde3053c258099e27aa8abb6a87e3fa2d58ebbfb74d2fab4d291ad818719eaef2a0eb0e447dbb24d5d4c1f704e5ff1029937a76aa2af0763ae
+  languageName: node
+  linkType: hard
+
+"@nestjs/mapped-types@npm:*":
+  version: 2.1.0
+  resolution: "@nestjs/mapped-types@npm:2.1.0"
+  peerDependencies:
+    "@nestjs/common": ^10.0.0 || ^11.0.0
+    class-transformer: ^0.4.0 || ^0.5.0
+    class-validator: ^0.13.0 || ^0.14.0
+    reflect-metadata: ^0.1.12 || ^0.2.0
+  peerDependenciesMeta:
+    class-transformer:
+      optional: true
+    class-validator:
+      optional: true
+  checksum: 10c0/cd9f9236648d8a146a4e6890009415400cca7959c3976acdf6fec2ddddc73546d174e58f935b96c6b2319dc54c76e58a39bf47f41991bcd27d1cb55bca99474e
   languageName: node
   linkType: hard
 
@@ -3427,14 +3444,15 @@ __metadata:
   dependencies:
     "@eslint/eslintrc": "npm:^3.2.0"
     "@eslint/js": "npm:^9.18.0"
-    "@mikro-orm/core": "npm:^6.0.0"
-    "@mikro-orm/migrations": "npm:^6.0.0"
-    "@mikro-orm/nestjs": "npm:^6.0.0"
-    "@mikro-orm/postgresql": "npm:^6.0.0"
+    "@mikro-orm/core": "npm:6.6.9"
+    "@mikro-orm/migrations": "npm:6.6.9"
+    "@mikro-orm/nestjs": "npm:6.1.2"
+    "@mikro-orm/postgresql": "npm:6.6.9"
     "@nestjs/cli": "npm:^11.0.0"
     "@nestjs/common": "npm:^11.1.16"
     "@nestjs/config": "npm:^4.0.3"
     "@nestjs/core": "npm:^11.0.1"
+    "@nestjs/mapped-types": "npm:*"
     "@nestjs/platform-express": "npm:^11.0.1"
     "@nestjs/schematics": "npm:^11.0.0"
     "@nestjs/testing": "npm:^11.0.1"
