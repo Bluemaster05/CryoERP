@@ -32,7 +32,7 @@ export class InventoryService {
   }
 
   async findOne(id: number) {
-    const inventory = await this.em.findOne(Inventory, { id }, ['location', 'ingredient']);
+    const inventory = await this.em.findOne(Inventory, { id });
     if (!inventory) {
       throw new NotFoundException()
     }

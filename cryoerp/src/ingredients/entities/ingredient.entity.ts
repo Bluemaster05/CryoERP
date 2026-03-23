@@ -2,7 +2,7 @@ import { Enum, PrimaryKey, Property } from "@mikro-orm/core";
 import { IngredientCategory } from "../enums/ingredient-category.enum";
 
 export class Ingredient {
-    @PrimaryKey()
+    @PrimaryKey({ autoincrement: true })
     id!: number;
 
     @Property({ length: 100 })

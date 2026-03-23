@@ -3,7 +3,7 @@ import { Ingredient } from "src/ingredients/entities/ingredient.entity";
 import { Location } from "src/locations/entities/location.entity";
 
 export class Inventory {
-    @PrimaryKey()
+    @PrimaryKey({ autoincrement: true })
     id!: number;
 
     @ManyToOne(() => Ingredient)

@@ -2,17 +2,17 @@ import { Enum, PrimaryKey, Property } from "@mikro-orm/core";
 import { LocationType } from "../enums/location-type.enum";
 
 export class Location {
-    @PrimaryKey()
+    @PrimaryKey({ autoincrement: true })
     id!: number;
 
 
     @Property({ length: 50 })
     name!: string;
 
-    @Enum()
+    @Enum(() => LocationType)
     type!: LocationType;
 
-    @Property({ nullable: true })
+    @Property({ nullable: true, length: 500 })
     description?: string;
 
     @Property({ onCreate: () => new Date() })
