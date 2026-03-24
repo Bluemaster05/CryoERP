@@ -45,8 +45,17 @@ export class IngredientsService {
 
   async remove(id: number) {
     const ingredient = await this.findOne(id);
-    this.em.remove(ingredient);
-    await this.em.flush();
-    return ingredient;
+    const refrences = await this.em.count('InventoryItem', { ingredient: { id } });
+    if (refrences > 0) {
+      throw new NotFoundException('Ingredient is still referenced by inventory items');
+    }
+    try {
+      this.em.remove(ingredient);
+      await this.em.flush();
+      return ingredient;
+    } catch (error) {
+      throw new NotFoundException('Ingredient is still referenced by other tables');
+    }
+    
   }
 }

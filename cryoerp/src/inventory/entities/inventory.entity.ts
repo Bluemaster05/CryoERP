@@ -2,8 +2,13 @@ import { ManyToOne, PrimaryKey, Property } from "@mikro-orm/core";
 import { Ingredient } from "src/ingredients/entities/ingredient.entity";
 import { Location } from "src/locations/entities/location.entity";
 
+<<<<<<< Updated upstream
 export class Inventory {
     @PrimaryKey({ autoincrement: true })
+=======
+export class InventoryItem {
+    @PrimaryKey()
+>>>>>>> Stashed changes
     id!: number;
 
     @ManyToOne(() => Ingredient)

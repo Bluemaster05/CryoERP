@@ -1,10 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateInventoryDto } from './dto/create-inventory.dto';
-import { UpdateInventoryDto } from './dto/update-inventory.dto';
-import { EntityManager } from '@mikro-orm/postgresql'
+import { CreateInventoryItemDto } from './dto/create-inventory.dto';
+import { UpdateInventoryItemDto } from './dto/update-inventory.dto';
+import { EntityManager, wrap } from '@mikro-orm/postgresql'
 import { IngredientsService } from 'src/ingredients/ingredients.service';
 import { LocationsService } from 'src/locations/locations.service';
-import { Inventory } from './entities/inventory.entity';
+import { InventoryItem } from './entities/inventory.entity';
+import { populate } from 'dotenv';
+import strict from 'assert/strict';
 
 @Injectable()
 export class InventoryService {
@@ -14,10 +16,10 @@ export class InventoryService {
     private readonly ingredientsService: IngredientsService,
   ) {}
   
-  async create(createInventoryDto: CreateInventoryDto) {
+  async create(createInventoryDto: CreateInventoryItemDto) {
     const location = await this.locationsService.findOne(createInventoryDto.locationId);
     const ingredient = await this.ingredientsService.findOne(createInventoryDto.ingredientId);
-    const inventory = this.em.create(Inventory, {
+    const inventory = this.em.create(InventoryItem, {
       ...createInventoryDto, //Hoping not an issue. def test
       location,
       ingredient,
@@ -28,22 +30,35 @@ export class InventoryService {
   }
 
   async findAll() {
-    return await this.em.findAll(Inventory);
+    return await this.em.findAll(InventoryItem, { populate: ['location', 'ingredient'] });
   }
 
   async findOne(id: number) {
+<<<<<<< Updated upstream
     const inventory = await this.em.findOne(Inventory, { id });
+=======
+    const inventory = await this.em.findOne(InventoryItem, { id }, { populate: ['location', 'ingredient'] });
+>>>>>>> Stashed changes
     if (!inventory) {
       throw new NotFoundException()
     }
     return inventory;
   }
 
-  update(id: number, updateInventoryDto: UpdateInventoryDto) {
-    return `This action updates a #${id} inventory`;
+  async update(id: number, updateInventoryItemDto: UpdateInventoryItemDto) {
+    const inventory = await this.em.findOne(InventoryItem, { id }, { populate: ['location', 'ingredient'] });
+    if (!inventory) {
+      throw new NotFoundException();
+    }
+    wrap(inventory).assign(updateInventoryItemDto);
+    await this.em.flush();
+    return inventory;
   }
 
-  remove(id: number) {
+  async remove(id: number) {
+    const inventory = await this.findOne(id);
+    this.em.remove(inventory);
+    await this.em.flush();
     return `This action removes a #${id} inventory`;
   }
 }

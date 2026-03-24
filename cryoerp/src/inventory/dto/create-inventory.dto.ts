@@ -1,6 +1,6 @@
 import { IsInt, IsISO8601, IsNumber, IsOptional, IsPositive, IsString, Length } from "class-validator";
 
-export class CreateInventoryDto {
+export class CreateInventoryItemDto {
     @IsPositive()
     @IsInt()
     ingredientId!: number;
