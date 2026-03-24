@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateIngredientDto } from './dto/create-ingredient.dto';
 import { UpdateIngredientDto } from './dto/update-ingredient.dto';
 import { EntityManager, wrap } from '@mikro-orm/postgresql';
@@ -23,16 +23,16 @@ export class IngredientsService {
   async findByBarcode(code: string) {
     const ingredient = await this.em.findOne(Ingredient, { barCode: code });
     if (!ingredient) {
-      throw new NotFoundException()
-    };
+      throw new NotFoundException();
+    }
     return ingredient;
   }
 
   async findOne(id: number) {
     const ingredient = await this.em.findOne(Ingredient, { id });
     if (!ingredient) {
-      throw new NotFoundException()
-    };
+      throw new NotFoundException();
+    }
     return ingredient;
   }
 
@@ -45,17 +45,22 @@ export class IngredientsService {
 
   async remove(id: number) {
     const ingredient = await this.findOne(id);
-    const refrences = await this.em.count('InventoryItem', { ingredient: { id } });
+    const refrences = await this.em.count('InventoryItem', {
+      ingredient: { id },
+    });
     if (refrences > 0) {
-      throw new NotFoundException('Ingredient is still referenced by inventory items');
+      throw new ConflictException(
+        'Ingredient is still referenced by inventory items',
+      );
     }
     try {
       this.em.remove(ingredient);
       await this.em.flush();
       return ingredient;
     } catch (error) {
-      throw new NotFoundException('Ingredient is still referenced by other tables');
+      throw new ConflictException(
+        'Ingredient is still referenced by other tables',
+      );
     }
-    
   }
 }

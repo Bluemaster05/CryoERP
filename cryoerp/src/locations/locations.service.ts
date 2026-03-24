@@ -1,4 +1,8 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { EntityManager, wrap } from '@mikro-orm/postgresql';
@@ -24,8 +28,8 @@ export class LocationsService {
   async findOne(id: number) {
     const location = await this.em.findOne(Location, { id });
     if (!location) {
-      throw new NotFoundException()
-    };
+      throw new NotFoundException();
+    }
     return location;
   }
 
@@ -40,14 +44,18 @@ export class LocationsService {
     const location = await this.findOne(id);
     const refrences = await this.em.count(InventoryItem, { location: { id } });
     if (refrences > 0) {
-      throw new ConflictException('Location is still referenced by inventory items');
+      throw new ConflictException(
+        'Location is still referenced by inventory items',
+      );
     }
     try {
       this.em.remove(location);
       await this.em.flush();
       return location;
     } catch (error) {
-      throw new ConflictException('Location is still referenced by other tables');
+      throw new ConflictException(
+        'Location is still referenced by other tables',
+      );
     }
   }
 }

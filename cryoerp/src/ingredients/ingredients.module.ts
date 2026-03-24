@@ -5,6 +5,6 @@ import { IngredientsController } from './ingredients.controller';
 @Module({
   controllers: [IngredientsController],
   providers: [IngredientsService],
-  exports: [IngredientsService]
+  exports: [IngredientsService],
 })
 export class IngredientsModule {}

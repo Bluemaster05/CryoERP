@@ -6,8 +6,7 @@ describe('HealthController', () => {
   let controller: HealthController;
   const mockOrm = {
     isConnected: jest.fn(),
-  }
-
+  };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -16,8 +15,8 @@ describe('HealthController', () => {
         {
           provide: MikroORM,
           useValue: mockOrm,
-        }
-      ]
+        },
+      ],
     }).compile();
 
     controller = module.get<HealthController>(HealthController);
@@ -46,5 +45,4 @@ describe('HealthController', () => {
   //     timestamp: expect.any(String)
   //   });
   // });
-
 });

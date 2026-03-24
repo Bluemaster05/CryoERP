@@ -16,7 +16,7 @@ import mikroOrmConfig from './mikro-orm.config';
     HealthModule,
     LocationsModule,
     IngredientsModule,
-    InventoryModule
+    InventoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

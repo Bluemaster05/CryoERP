@@ -1,15 +1,23 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { InventoryService } from './inventory.service';
-import { CreateInventoryDto } from './dto/create-inventory.dto';
-import { UpdateInventoryDto } from './dto/update-inventory.dto';
+import { CreateInventoryItemDto } from './dto/create-inventory.dto';
+import { UpdateInventoryItemDto } from './dto/update-inventory.dto';
 
 @Controller('inventory')
 export class InventoryController {
   constructor(private readonly inventoryService: InventoryService) {}
 
   @Post()
-  create(@Body() createInventoryDto: CreateInventoryDto) {
-    return this.inventoryService.create(createInventoryDto);
+  create(@Body() createInventoryItemDto: CreateInventoryItemDto) {
+    return this.inventoryService.create(createInventoryItemDto);
   }
 
   @Get()
@@ -23,8 +31,11 @@ export class InventoryController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateInventoryDto: UpdateInventoryDto) {
-    return this.inventoryService.update(+id, updateInventoryDto);
+  update(
+    @Param('id') id: string,
+    @Body() updateInventoryItemDto: UpdateInventoryItemDto,
+  ) {
+    return this.inventoryService.update(+id, updateInventoryItemDto);
   }
 
   @Delete(':id')
