@@ -11,5 +11,5 @@ import { LocationType } from '../enums/location-type.enum';
 export class LocationQueryDto {
   @IsEnum(LocationType)
   @IsOptional()
-  type!: LocationType;
+  type?: LocationType;
 }

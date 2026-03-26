@@ -1,7 +1,7 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateIngredientDto } from './dto/create-ingredient.dto';
 import { UpdateIngredientDto } from './dto/update-ingredient.dto';
-import { EntityManager, wrap } from '@mikro-orm/postgresql';
+import { EntityManager, wrap, FilterQuery } from '@mikro-orm/postgresql';
 import { Ingredient } from './entities/ingredient.entity';
 import { IngredientQueryDto } from './dto/query-ingredient.dto';
 
@@ -17,7 +17,15 @@ export class IngredientsService {
   }
 
   async findAll(query: IngredientQueryDto) {
-    return await this.em.find(Ingredient, query);
+    const filters: FilterQuery<Ingredient> = {};
+    if (query.category) {
+      filters.category = query.category;
+    }
+
+    if (query.search) {
+      filters.name = { $ilike: `%${query.search}%` };
+    }
+    return await this.em.find(Ingredient, filters);
   }
 
   async findByBarcode(code: string) {

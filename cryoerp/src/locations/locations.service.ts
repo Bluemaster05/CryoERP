@@ -5,10 +5,10 @@ import {
 } from '@nestjs/common';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
-import { EntityManager, wrap } from '@mikro-orm/postgresql';
+import { EntityManager, FilterQuery, wrap } from '@mikro-orm/postgresql';
 import { Location } from './entities/location.entity';
 import { LocationQueryDto } from './dto/query-location.dto';
-import { InventoryItem } from 'src/inventory/entities/inventory.entity';
+import { InventoryItem } from '../inventory/entities/inventory.entity';
 
 @Injectable()
 export class LocationsService {
@@ -22,11 +22,17 @@ export class LocationsService {
   }
 
   async findAll(query: LocationQueryDto) {
-    return await this.em.find(Location, query);
+    const filters: FilterQuery<Location> = {};
+
+    if (query.type) {
+      filters.type = query.type;
+    }
+
+    return await this.em.find(Location, filters);
   }
 
   async findOne(id: number) {
-    const location = await this.em.findOne(Location, { id });
+    const location = await this.em.findOne(Location, { id }, { populate: ['inventoryItems', 'inventoryItems.ingredient'] });
     if (!location) {
       throw new NotFoundException();
     }

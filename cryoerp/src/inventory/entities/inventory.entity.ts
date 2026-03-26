@@ -1,7 +1,8 @@
-import { ManyToOne, PrimaryKey, Property } from '@mikro-orm/core';
-import { Ingredient } from 'src/ingredients/entities/ingredient.entity';
-import { Location } from 'src/locations/entities/location.entity';
+import { ManyToOne, PrimaryKey, Property, Entity } from '@mikro-orm/core';
+import { Ingredient } from '../../ingredients/entities/ingredient.entity';
+import { Location } from '../../locations/entities/location.entity';
 
+@Entity()
 export class InventoryItem {
   @PrimaryKey()
   id!: number;
@@ -28,8 +29,8 @@ export class InventoryItem {
   notes?: string;
 
   @Property({ onCreate: () => new Date() })
-  createdAt = Date;
+  createdAt?: Date = new Date();
 
   @Property({ onUpdate: () => new Date() })
-  updatedAt = Date;
+  updatedAt?: Date = new Date();
 }

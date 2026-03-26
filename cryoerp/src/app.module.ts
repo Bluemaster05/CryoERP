@@ -8,6 +8,7 @@ import { LocationsModule } from './locations/locations.module';
 import { IngredientsModule } from './ingredients/ingredients.module';
 import { InventoryModule } from './inventory/inventory.module';
 import mikroOrmConfig from './mikro-orm.config';
+import { QueryPerformanceInterceptor } from './common/interceptors/query-performance.interceptor';
 
 @Module({
   imports: [
@@ -19,6 +20,12 @@ import mikroOrmConfig from './mikro-orm.config';
     InventoryModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: 'APP_INTERCEPTOR',
+      useClass: QueryPerformanceInterceptor,
+    }
+  ],
 })
 export class AppModule {}

@@ -1,6 +1,10 @@
-import { Enum, PrimaryKey, Property } from '@mikro-orm/core';
+import { Enum, PrimaryKey, Property, Entity, OneToMany, Collection } from '@mikro-orm/core';
 import { LocationType } from '../enums/location-type.enum';
+import { InventoryItem } from '../../inventory/entities/inventory.entity';
 
+
+
+@Entity()
 export class Location {
   @PrimaryKey({ autoincrement: true })
   id!: number;
@@ -15,8 +19,11 @@ export class Location {
   description?: string;
 
   @Property({ onCreate: () => new Date() })
-  createdAt = Date;
+  createdAt?: Date = new Date();
 
   @Property({ onUpdate: () => new Date() })
-  updatedAt = Date;
+  updatedAt?: Date = new Date();
+
+  @OneToMany(() => InventoryItem, (item) => item.location)
+  inventoryItems = new Collection<InventoryItem>(this);
 }

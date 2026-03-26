@@ -1,6 +1,7 @@
-import { Enum, PrimaryKey, Property } from '@mikro-orm/core';
+import { Enum, PrimaryKey, Property, Entity } from '@mikro-orm/core';
 import { IngredientCategory } from '../enums/ingredient-category.enum';
 
+@Entity()
 export class Ingredient {
   @PrimaryKey({ autoincrement: true })
   id!: number;
@@ -18,8 +19,8 @@ export class Ingredient {
   barCode?: string;
 
   @Property({ onCreate: () => new Date() })
-  createdAt = Date;
+  createdAt?: Date = new Date();
 
   @Property({ onUpdate: () => new Date() })
-  updatedAt = Date;
+  updatedAt?: Date = new Date();
 }
