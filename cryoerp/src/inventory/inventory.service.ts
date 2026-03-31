@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateInventoryItemDto } from './dto/create-inventory.dto';
 import { UpdateInventoryItemDto } from './dto/update-inventory.dto';
-import { EntityManager, wrap } from '@mikro-orm/postgresql';
+import { EntityManager, wrap, FilterQuery, FindOptions } from '@mikro-orm/postgresql';
 import { IngredientsService } from '../ingredients/ingredients.service';
 import { LocationsService } from '../locations/locations.service';
 import { InventoryItem } from './entities/inventory.entity';
-import { Location } from 'src/locations/entities/location.entity';
-
+import { LocationSummary } from './interfaces/location-summary';
+import { raw } from '@mikro-orm/core';
 @Injectable()
 export class InventoryService {
   constructor(
@@ -36,6 +36,44 @@ export class InventoryService {
     return await this.em.findAll(InventoryItem, {
       populate: ['location', 'ingredient'],
     });
+  }
+
+  async findExpiringSoon(days: number) {
+    const now = new Date();
+    const soon = new Date();
+    soon.setDate(now.getDate() + days);
+
+    const filter: FilterQuery<InventoryItem> = {
+      expirationDate: { $gte: now, $lte: soon },
+    };
+
+    const options: FindOptions<InventoryItem, "location" | "ingredient"> = { //make sure this is populated / this was diff than his provided code
+      populate: ['location', 'ingredient'],
+      orderBy: { expirationDate: 'asc' },
+    };
+
+    return await this.em.find(InventoryItem, filter, options);
+  }
+
+  async getSummary() {
+    const qb = this.em.createQueryBuilder(InventoryItem, 'item')
+    const results: LocationSummary[] = await qb
+      .select([
+        'location.id AS locationId',
+        'location.name AS locationName',
+        'COUNT(item.id) AS itemCount',
+        'SUM(item.quantity) AS totalQuantity',
+        raw('SUM(CASE WHEN item.expiration_date < now THEN 1 ELSE 0 END) AS expiredCount'),
+      ])
+      .leftJoin('item.location', 'location')
+      .groupBy([
+        'item.location.id',
+        'item.location.name',
+      ])
+      .execute();
+
+    return results;
+
   }
 
   async findOne(id: number) {

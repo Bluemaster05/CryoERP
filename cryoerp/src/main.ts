@@ -18,6 +18,9 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
+      transformOptions: {
+        enableImplicitConversion: true, //Heard was needed for implicit conversion
+      },
     }),
   );
 

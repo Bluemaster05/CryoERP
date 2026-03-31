@@ -6,10 +6,12 @@ import {
   Patch,
   Param,
   Delete,
+  Query,
 } from '@nestjs/common';
 import { InventoryService } from './inventory.service';
 import { CreateInventoryItemDto } from './dto/create-inventory.dto';
 import { UpdateInventoryItemDto } from './dto/update-inventory.dto';
+import { QueryInventoryExpirationDto } from './dto/query-inventory-expiration.dto';
 
 @Controller('inventory')
 export class InventoryController {
@@ -23,6 +25,17 @@ export class InventoryController {
   @Get()
   findAll() {
     return this.inventoryService.findAll();
+  }
+
+  @Get('expiring')
+  findExpiringSoon(@Query() query: QueryInventoryExpirationDto) {
+    const days = query.days ?? 7;
+    return this.inventoryService.findExpiringSoon(days);
+  }
+
+  @Get('summary')
+  getSummary() {
+    return this.inventoryService.getSummary();
   }
 
   @Get(':id')
