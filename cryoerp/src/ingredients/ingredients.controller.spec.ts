@@ -33,7 +33,7 @@ describe('IngredientsController', () => {
   });
 
   it('create() calls service.create with correct data', async () => {
-      const createIngredientDto = { name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
+      const createIngredientDto = { name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
       mockIngredientsService.create.mockResolvedValue({ id: 1, ...createIngredientDto });
   
       const result = await controller.create(createIngredientDto);
@@ -44,14 +44,14 @@ describe('IngredientsController', () => {
   
     it('findAll() calls service.findAll with correct query', async () => {
       const query = { category: IngredientCategory.BEVERAGE };
-      mockIngredientsService.findAll.mockResolvedValue([{ id: 1, name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
+      mockIngredientsService.findAll.mockResolvedValue([{ id: 1, name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
       const result = await controller.findAll(query);
       expect(mockIngredientsService.findAll).toHaveBeenCalledWith(query);
-      expect(result).toEqual([{ id: 1, name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
+      expect(result).toEqual([{ id: 1, name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
     });
   
     it('update() calls service.update with correct id and data', async () => {
-      const updateIngredientDto = { name: 'Updated Ingredient', barCode: '0987654321', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
+      const updateIngredientDto = { name: 'Updated Ingredient', barcode: '0987654321', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
       mockIngredientsService.update.mockResolvedValue({ id: 1, ...updateIngredientDto });
       
       const result = await controller.update("1", updateIngredientDto);
@@ -68,9 +68,9 @@ describe('IngredientsController', () => {
       expect(result).toEqual("item removed");
     });
 
-    it('findByBarcode() calls service.findByBarcode with correct barcode', async () => {
+    it('findBybarcode() calls service.findBybarcode with correct barcode', async () => {
       const barcode = '1234567890';
-      const expectedIngredient = { id: 1, name: 'Test Ingredient', barCode: barcode, category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
+      const expectedIngredient = { id: 1, name: 'Test Ingredient', barcode: barcode, category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
       mockIngredientsService.findByBarcode.mockResolvedValue(expectedIngredient);
       const result = await controller.findByBarcode(barcode);
       expect(mockIngredientsService.findByBarcode).toHaveBeenCalledWith(barcode);

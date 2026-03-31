@@ -5,8 +5,7 @@ import { EntityManager, wrap } from '@mikro-orm/postgresql';
 import { IngredientsService } from '../ingredients/ingredients.service';
 import { LocationsService } from '../locations/locations.service';
 import { InventoryItem } from './entities/inventory.entity';
-import { populate } from 'dotenv';
-import strict from 'assert/strict';
+import { Location } from 'src/locations/entities/location.entity';
 
 @Injectable()
 export class InventoryService {
@@ -14,7 +13,7 @@ export class InventoryService {
     private readonly em: EntityManager,
     private readonly locationsService: LocationsService,
     private readonly ingredientsService: IngredientsService,
-  ) {}
+  ) { }
 
   async create(createInventoryDto: CreateInventoryItemDto) {
     const location = await this.locationsService.findOne(
@@ -60,8 +59,20 @@ export class InventoryService {
     if (!inventory) {
       throw new NotFoundException();
     }
-    wrap(inventory).assign(updateInventoryItemDto);
-    await this.em.flush();
+
+    const newInventory = wrap(inventory).assign<InventoryItem>({
+      ...updateInventoryItemDto,
+      location: {
+        id: updateInventoryItemDto.locationId ?? inventory.location.id,
+      },
+      ingredient: {
+        id: updateInventoryItemDto.ingredientId ?? inventory.ingredient.id,
+      },
+    });
+
+    console.log(newInventory)
+
+    await this.em.persist(inventory).flush();
     return inventory;
   }
 

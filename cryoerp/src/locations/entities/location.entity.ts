@@ -6,7 +6,7 @@ import { InventoryItem } from '../../inventory/entities/inventory.entity';
 
 @Entity()
 export class Location {
-  @PrimaryKey({ autoincrement: true })
+  @PrimaryKey()
   id!: number;
 
   @Property({ length: 50 })

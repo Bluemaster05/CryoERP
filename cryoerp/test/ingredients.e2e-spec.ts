@@ -51,13 +51,13 @@ describe('IngredientsController (e2e)', () => {
   it('/api/ingredients (POST)', async () => {
     const response = await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     expect(response.body).toEqual({
       id: expect.any(Number),
       name: 'Test Ingredient',
-      barCode: '1234567890',
+      barcode: '1234567890',
       category: 'BEVERAGE',
       defaultUnit: 'ml',
       createdAt: expect.any(String),
@@ -69,14 +69,14 @@ describe('IngredientsController (e2e)', () => {
       .expect(200);
     expect(ingredient).toBeDefined();
     expect(ingredient.body).toEqual([
-      { id: 1, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     ]);
   });
 
   it('/api/ingredients (POST) bad data', async () => {
     const response = await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'INVALID_TYPE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'INVALID_TYPE', defaultUnit: 'ml' })
       .expect(400);
 
     expect(response.body).toEqual({
@@ -89,7 +89,7 @@ describe('IngredientsController (e2e)', () => {
   it('/api/ingredients (GET)', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     const response = await request(app.getHttpServer())
@@ -97,14 +97,14 @@ describe('IngredientsController (e2e)', () => {
       .expect(200);
 
     expect(response.body).toEqual([
-      { id: 1, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     ]);
   });
 
   it('/api/ingredients/:id (GET) ', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     const response = await request(app.getHttpServer())
@@ -112,30 +112,30 @@ describe('IngredientsController (e2e)', () => {
       .expect(200);
 
     expect(response.body).toEqual(
-      { id: 1, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     );
   });
 
   it('/api/ingredients/:id (PATCH)', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     const response = await request(app.getHttpServer())
       .patch('/api/ingredients/1')
-      .send({ name: 'Updated Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Updated Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(200);
 
     expect(response.body).toEqual(
-      { id: 1, name: 'Updated Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Updated Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     );
   });
 
   it('/api/ingredients/:id (DELETE)', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     const response = await request(app.getHttpServer())
@@ -157,7 +157,7 @@ describe('IngredientsController (e2e)', () => {
   it('/api/ingredients/barcode/:barcode (GET)', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     const response = await request(app.getHttpServer())
@@ -165,19 +165,19 @@ describe('IngredientsController (e2e)', () => {
       .expect(200);
 
     expect(response.body).toEqual(
-      { id: 1, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     );
   });
 
   it('/api/ingredients (Get) filter by category', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient 2', barCode: '0987654321', category: 'SNACK', defaultUnit: 'g' })
+      .send({ name: 'Test Ingredient 2', barcode: '0987654321', category: 'SNACK', defaultUnit: 'g' })
       .expect(201);
 
 
@@ -185,33 +185,33 @@ describe('IngredientsController (e2e)', () => {
       .get('/api/ingredients?category=BEVERAGE')
       .expect(200);
     expect(response.body).toEqual([
-      { id: 1, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     ]);
   });
 
   it('/api/ingredients (Get) search by name', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Another Ingredient', barCode: '0987654321', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Another Ingredient', barcode: '0987654321', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     const response = await request(app.getHttpServer())
       .get('/api/ingredients?search=Test')
       .expect(200);
     expect(response.body).toEqual([
-      { id: 1, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
+      { id: 1, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) }
     ]);
   });
 
   it('/api/ingredients/:id (Delete) with inventory items should not delete', async () => {
     await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
     await request(app.getHttpServer())

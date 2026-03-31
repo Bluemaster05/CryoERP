@@ -4,6 +4,8 @@ import { UpdateIngredientDto } from './dto/update-ingredient.dto';
 import { EntityManager, wrap, FilterQuery } from '@mikro-orm/postgresql';
 import { Ingredient } from './entities/ingredient.entity';
 import { IngredientQueryDto } from './dto/query-ingredient.dto';
+import { RecipeIngredient } from 'src/recipes/entities/recipe-ingredient.entity';
+import { InventoryItem } from 'src/inventory/entities/inventory.entity';
 
 @Injectable()
 export class IngredientsService {
@@ -29,14 +31,14 @@ export class IngredientsService {
   }
 
   async findByBarcode(code: string) {
-    const ingredient = await this.em.findOne(Ingredient, { barCode: code });
+    const ingredient = await this.em.findOne(Ingredient, { barcode: code });
     if (!ingredient) {
       throw new NotFoundException();
     }
     return ingredient;
   }
 
-  async findOne(id: number) {
+  async findOne(id: number | undefined) {
     const ingredient = await this.em.findOne(Ingredient, { id });
     if (!ingredient) {
       throw new NotFoundException();
@@ -53,21 +55,33 @@ export class IngredientsService {
 
   async remove(id: number) {
     const ingredient = await this.findOne(id);
-    const refrences = await this.em.count('InventoryItem', {
+    
+    const InventoryReferences = await this.em.count(InventoryItem, {
       ingredient: { id },
     });
-    if (refrences > 0) {
+    if (InventoryReferences > 0) {
       throw new ConflictException(
         'Ingredient is still referenced by inventory items',
       );
     }
+
+    const RecipeReferences = await this.em.count(RecipeIngredient, {
+      ingredient: { id },
+      
+    });
+    if (RecipeReferences > 0) {
+      throw new ConflictException(
+        'Ingredient is still referenced by recipe ingredients',
+      );
+    }
+
     try {
       this.em.remove(ingredient);
       await this.em.flush();
       return ingredient;
     } catch (error) {
       throw new ConflictException(
-        'Ingredient is still referenced by other tables',
+        'Ingredient is likely referenced by other tables or database error occurred',
       );
     }
   }

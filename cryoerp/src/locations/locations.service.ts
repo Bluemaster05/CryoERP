@@ -31,7 +31,7 @@ export class LocationsService {
     return await this.em.find(Location, filters);
   }
 
-  async findOne(id: number) {
+  async findOne(id: number | undefined) {
     const location = await this.em.findOne(Location, { id }, { populate: ['inventoryItems', 'inventoryItems.ingredient'] });
     if (!location) {
       throw new NotFoundException();

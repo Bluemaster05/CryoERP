@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import { defineConfig } from '@mikro-orm/postgresql';
-import { connect } from 'http2';
 
 export default defineConfig({
   host: process.env.DB_HOST,
@@ -10,7 +9,7 @@ export default defineConfig({
   password: process.env.DB_PASSWORD,
   entities: ['./dist/**/*.entity.js'],
   entitiesTs: ['./src/**/*.entity.ts'],
-  debug: true,
+  // debug: true,
   driverOptions: {
     connection: {
       statement_timeout: 5000,

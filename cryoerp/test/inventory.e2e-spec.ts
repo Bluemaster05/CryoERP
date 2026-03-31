@@ -50,13 +50,13 @@ beforeEach(async () => {
   it('/api/inventory Full workthrough', async () => {
     const ingredientResponse = await request(app.getHttpServer())
       .post('/api/ingredients')
-      .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+      .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
       .expect(201);
 
       expect(ingredientResponse.body).toEqual({
         id: expect.any(Number),
         name: 'Test Ingredient',
-        barCode: '1234567890',
+        barcode: '1234567890',
         category: 'BEVERAGE',
         defaultUnit: 'ml',
         createdAt: expect.any(String),
@@ -84,7 +84,7 @@ beforeEach(async () => {
 
     expect(inventoryResponse.body).toEqual({
         id: expect.any(Number),
-        ingredient: { id: ingredientResponse.body.id, name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) },
+        ingredient: { id: ingredientResponse.body.id, name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml', createdAt: expect.any(String), updatedAt: expect.any(String) },
         location: { id: locationResponse.body.id, name: 'Test Location', type: 'CABINET', createdAt: expect.any(String), updatedAt: expect.any(String), inventoryItems: expect.any(Array), description: null },
         quantity: 10,
         unit: 'ml',

@@ -50,7 +50,7 @@ describe('IngredientsService', () => {
   });
 
   it('create() calls em.persist and returns the created ingredient', async () => {
-    const createIngredientDto: CreateIngredientDto = { name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
+    const createIngredientDto: CreateIngredientDto = { name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
     const createdIngredient = { id: 1, ...createIngredientDto };
     mockEntityManager.create.mockReturnValue(createdIngredient);
     
@@ -67,24 +67,24 @@ describe('IngredientsService', () => {
       category: IngredientCategory.BEVERAGE,
       name: { $ilike: `%${query.search}%` },
     };
-    mockEntityManager.find.mockResolvedValue([{ id: 1, name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
+    mockEntityManager.find.mockResolvedValue([{ id: 1, name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
     
     const result = await service.findAll(query);
 
     expect(mockEntityManager.find).toHaveBeenCalledWith(Ingredient, expectedFilters);
-    expect(result).toEqual([{ id: 1, name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
+    expect(result).toEqual([{ id: 1, name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' }]);
   });
 
-  it('findByBarcode() calls em.findOne with correct barcode', async () => {
+  it('findBybarcode() calls em.findOne with correct barcode', async () => {
     const barcode = '1234567890';
-    const expectedIngredient = { id: 1, name: 'Test Ingredient', barCode: barcode, category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
+    const expectedIngredient = { id: 1, name: 'Test Ingredient', barcode: barcode, category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
     mockEntityManager.findOne.mockResolvedValue(expectedIngredient);
     const result = await service.findByBarcode(barcode);
-    expect(mockEntityManager.findOne).toHaveBeenCalledWith(Ingredient, { barCode: barcode });
+    expect(mockEntityManager.findOne).toHaveBeenCalledWith(Ingredient, { barcode: barcode });
     expect(result).toEqual(expectedIngredient);
   });
 
-  it('findByBarcode() throws NotFoundException if ingredient not found', async () => {
+  it('findBybarcode() throws NotFoundException if ingredient not found', async () => {
     const barcode = '1234567890';
     mockEntityManager.findOne.mockResolvedValue(null);
     try {
@@ -97,7 +97,7 @@ describe('IngredientsService', () => {
 
   it('remove() finds and removes the ingredient', async () => {
     const id = 1;
-    const ingredient = { id, name: 'Test Ingredient', barCode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
+    const ingredient = { id, name: 'Test Ingredient', barcode: '1234567890', category: IngredientCategory.BEVERAGE, defaultUnit: 'ml' };
     mockEntityManager.findOne.mockResolvedValue(ingredient);
     mockEntityManager.count.mockResolvedValue(0);
 

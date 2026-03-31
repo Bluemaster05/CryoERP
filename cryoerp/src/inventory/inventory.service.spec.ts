@@ -52,6 +52,8 @@ describe('InventoryService', () => {
     }).compile();
 
     service = module.get<InventoryService>(InventoryService);
+    jest.clearAllMocks();
+    mockEntityManager.persist.mockReturnValue(mockEntityManager);
   });
 
   it('should be defined', () => {
@@ -104,21 +106,31 @@ describe('InventoryService', () => {
     expect(result).toEqual(expectedResult);
   });
 
-it('update() resolves new entity refrences when IDs change', async () => {
-    const existingInventoryItem = { id: 1, ingredientId: 1, locationId: 1, quantity: 10, unit: 'kg' };
+it('update() resolves new entity references when IDs change', async () => {
+    const existingInventoryItem = {
+      id: 1,
+      ingredient: { id: 1 },
+      location: { id: 1 },
+      quantity: 10,
+      unit: 'kg',
+    };
     const updateInventoryItemDto = { ingredientId: 2, locationId: 2, quantity: 20, unit: 'g' };
-    const updatedInventoryItem = { id: 1, ...updateInventoryItemDto };
     mockEntityManager.findOne.mockResolvedValue(existingInventoryItem);
-    mockIngredientsService.findOne.mockResolvedValue({ id: 2, name: 'Updated Ingredient', barCode: '0987654321', category: 'Updated Category', defaultUnit: 'g' });
-    mockLocationsService.findOne.mockResolvedValue({ id: 2, name: 'Updated Location', type: 'Updated Type' });
-    mockEntityManager.create.mockReturnValue(updatedInventoryItem);
 
     const result = await service.update(1, updateInventoryItemDto);
 
     expect(mockEntityManager.findOne).toHaveBeenCalled();
-    expect(mockEntityManager.create).toHaveBeenCalled();
+    expect(mockEntityManager.persist).toHaveBeenCalledWith(existingInventoryItem);
     expect(mockEntityManager.flush).toHaveBeenCalled();
-    expect(result).toEqual(updatedInventoryItem);
+    expect(result).toEqual(
+      expect.objectContaining({
+        id: 1,
+        ingredientId: 2,
+        locationId: 2,
+        quantity: 20,
+        unit: 'g',
+      }),
+    );
   });
 
   it('remove() finds and removes the inventory item', async () => {

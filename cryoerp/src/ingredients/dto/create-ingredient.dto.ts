@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsString, Length, Matches } from 'class-validator';
+import { IsEAN, IsEnum, IsOptional, IsString, Length, Matches } from 'class-validator';
 import { IngredientCategory } from '../enums/ingredient-category.enum';
 
 export class CreateIngredientDto {
@@ -17,5 +17,5 @@ export class CreateIngredientDto {
   @Length(8, 14)
   @IsString()
   @IsOptional()
-  barCode?: string;
+  barcode?: string;
 }

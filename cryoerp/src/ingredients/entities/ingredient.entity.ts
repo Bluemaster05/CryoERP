@@ -3,7 +3,7 @@ import { IngredientCategory } from '../enums/ingredient-category.enum';
 
 @Entity()
 export class Ingredient {
-  @PrimaryKey({ autoincrement: true })
+  @PrimaryKey()
   id!: number;
 
   @Property({ length: 100 })
@@ -16,7 +16,7 @@ export class Ingredient {
   defaultUnit!: string;
 
   @Property({ nullable: true, unique: true, length: 14 })
-  barCode?: string;
+  barcode?: string;
 
   @Property({ onCreate: () => new Date() })
   createdAt?: Date = new Date();

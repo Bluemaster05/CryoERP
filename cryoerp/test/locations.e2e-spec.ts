@@ -155,7 +155,7 @@ beforeEach(async () => {
     it('/api/locations/:id (Delete) with inventory items should not delete', async () => {
         await request(app.getHttpServer())
           .post('/api/ingredients')
-          .send({ name: 'Test Ingredient', barCode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
+          .send({ name: 'Test Ingredient', barcode: '1234567890', category: 'BEVERAGE', defaultUnit: 'ml' })
           .expect(201);
     
         await request(app.getHttpServer())
