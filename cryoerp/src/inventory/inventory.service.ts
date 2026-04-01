@@ -56,19 +56,19 @@ export class InventoryService {
   }
 
   async getSummary() {
-    const qb = this.em.createQueryBuilder(InventoryItem, 'item')
+    const qb = this.em.createQueryBuilder(InventoryItem, 'item');
     const results: LocationSummary[] = await qb
       .select([
         'location.id AS locationId',
         'location.name AS locationName',
-        'COUNT(item.id) AS itemCount',
-        'SUM(item.quantity) AS totalQuantity',
-        raw('SUM(CASE WHEN item.expiration_date < now THEN 1 ELSE 0 END) AS expiredCount'),
+        raw('COUNT(item.id) AS "itemCount"'),
+        raw('SUM(item.quantity) AS "totalQuantity"'),
+        raw('SUM(CASE WHEN item.expiration_date < now() THEN 1 ELSE 0 END) AS "expiredCount"'),
       ])
       .leftJoin('item.location', 'location')
       .groupBy([
-        'item.location.id',
-        'item.location.name',
+        'location.id',
+        'location.name',
       ])
       .execute();
 
