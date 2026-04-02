@@ -3,10 +3,9 @@ import { CreateRecipeDto } from './dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto';
 import { EntityManager, Loaded, raw, wrap } from '@mikro-orm/postgresql';
 import { Recipe } from './entities/recipe.entity';
-import { IngredientsService } from 'src/ingredients/ingredients.service';
+import { IngredientsService } from '../ingredients/ingredients.service';
 import { RecipeIngredient } from './entities/recipe-ingredient.entity';
-import { Ingredient } from 'src/ingredients/entities/ingredient.entity';
-import { InventoryItem } from 'src/inventory/entities/inventory.entity';
+import { InventoryItem } from '../inventory/entities/inventory.entity';
 import { AvailableRecipe } from './interfaces/AvailableRecipe';
 
 @Injectable()

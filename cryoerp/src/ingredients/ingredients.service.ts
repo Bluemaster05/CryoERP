@@ -4,8 +4,8 @@ import { UpdateIngredientDto } from './dto/update-ingredient.dto';
 import { EntityManager, wrap, FilterQuery } from '@mikro-orm/postgresql';
 import { Ingredient } from './entities/ingredient.entity';
 import { IngredientQueryDto } from './dto/query-ingredient.dto';
-import { RecipeIngredient } from 'src/recipes/entities/recipe-ingredient.entity';
-import { InventoryItem } from 'src/inventory/entities/inventory.entity';
+import { RecipeIngredient } from '../recipes/entities/recipe-ingredient.entity';
+import { InventoryItem } from '../inventory/entities/inventory.entity';
 
 @Injectable()
 export class IngredientsService {
