@@ -7,7 +7,7 @@ export class RecipeIngredient {
     @PrimaryKey()
     id!: number;
 
-    @ManyToOne(() => Recipe)
+    @ManyToOne(() => Recipe, { hidden: true })
     recipe: Recipe;
 
     @ManyToOne(() => Ingredient)

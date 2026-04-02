@@ -23,9 +23,13 @@ export class ApiKeyGuard implements CanActivate {
 
         
         for (const apiKey of apiKeys) {
+            if (header.length !== apiKey.length) {
+                continue;
+            }
             if (timingSafeEqual(Buffer.from(header), Buffer.from(apiKey))) {
                 return true;
             }
+
         }
 
         throw new UnauthorizedException("Get outta mey swamp you dirty ogre");

@@ -103,9 +103,9 @@ export class RecipesService {
     } else {
       wrap(recipe).assign(updateRecipeDto);
     }
-    this.em.flush();
+    await this.em.flush();
 
-    return recipe;
+    return this.findOne(id);
   }
 
   async remove(id: number) {
