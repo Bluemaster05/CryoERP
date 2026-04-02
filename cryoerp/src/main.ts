@@ -17,10 +17,7 @@ async function bootstrap() {
     new ValidationPipe({
       whitelist: true,
       forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true, //Heard was needed for implicit conversion
-      },
+      transform: true
     }),
   );
 

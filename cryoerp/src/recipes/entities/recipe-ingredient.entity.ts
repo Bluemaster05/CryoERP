@@ -13,7 +13,7 @@ export class RecipeIngredient {
     @ManyToOne(() => Ingredient)
     ingredient: Ingredient;
 
-    @Property({ unsigned: true })
+    @Property({ type: "real" } )
     quantity: number;
 
     @Property({ length: 20 })

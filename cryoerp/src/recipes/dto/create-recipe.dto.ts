@@ -1,4 +1,4 @@
-import { IsArray, IsInt, IsNotEmpty, IsPositive, IsString, Length, Max, MaxLength, Min, MinLength, ValidateNested } from "class-validator";
+import { ArrayMinSize, IsArray, IsInt, IsNotEmpty, IsNotEmptyObject, IsPositive, IsString, Length, Max, MaxLength, Min, MinLength, ValidateNested } from "class-validator";
 import { CreateRecipeIngredientDto } from "./create-recipe-ingredient.dto";
 import { Type } from "class-transformer";
 
@@ -29,7 +29,7 @@ export class CreateRecipeDto {
 
     @Type(() => CreateRecipeIngredientDto)
     @ValidateNested({ each: true })
-    @IsNotEmpty() //Added
     @IsArray() //Added
+    @ArrayMinSize(1)
     ingredients!: CreateRecipeIngredientDto[];
 }

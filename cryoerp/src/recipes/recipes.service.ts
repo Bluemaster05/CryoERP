@@ -50,6 +50,7 @@ export class RecipesService {
         const current = availableMap.get(ingId) ?? 0;
         availableMap.set(ingId, current + item.quantity);
       }
+      console.log('Available Map:', availableMap);
       
       const ingredients = recipe.ingredients.getItems().map(ri => {
         const available = availableMap.get(ri.ingredient.id) ?? 0;
@@ -72,17 +73,17 @@ export class RecipesService {
   }
 
   async getAllAvailableRecipes() {
-    const results = await this.em.createQueryBuilder(Recipe, 'r')
-      .select(['r.id', 'r.name', 'r.servings', 'r.prepTime', 'r.cookTime'])
-      .addSelect(raw('count(ri.id) as ingredientCount'))
+    const results = await (this.em.createQueryBuilder(Recipe, 'r')
+      .select(['r.id', 'r.name', 'r.servings', 'r.prep_time', 'r.cook_time'])
+      .addSelect(raw('count(ri.id) as "ingredientCount"'))
       .join('r.ingredients', 'ri')
       .groupBy('r.id')
       .having(`count(ri.id) = sum(case when coalesce(
         (select sum(ii.quantity) from inventory_item ii
         where ii.ingredient_id = ri.ingredient_id), 0
         ) >= ri.quantity then 1 else 0 end)`)
-      .execute() as unknown as Promise<AvailableRecipe[]>; // see if works
-      
+      .execute() as Promise<AvailableRecipe[]>); // see if works
+      console.log(results);
       return results;
   }
 

@@ -8,10 +8,11 @@ export class Recipe {
 
     @OneToMany(() => RecipeIngredient, recipeIngredient => recipeIngredient.recipe, { cascade: [Cascade.ALL], orphanRemoval: true })
     ingredients: Collection<RecipeIngredient>;
+    
     @Property({ length: 255 })
     name!: string;
 
-    @Property({ length: 1000 })
+    @Property({ length: 1000, type: "varchar(1000)" })
     description!: string;
 
     @Property( { type: 'text' })

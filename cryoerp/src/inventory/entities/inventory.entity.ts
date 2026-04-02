@@ -13,7 +13,7 @@ export class InventoryItem {
   @ManyToOne(() => Location)
   location!: Location;
 
-  @Property({ unsigned: true })
+  @Property({ type: "real" })
   quantity!: number;
 
   @Property({ length: 20 })
