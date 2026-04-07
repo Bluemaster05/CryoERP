@@ -11,6 +11,8 @@ import mikroOrmConfig from './mikro-orm.config';
 import { QueryPerformanceInterceptor } from './common/interceptors/query-performance.interceptor';
 import { RecipesModule } from './recipes/recipes.module';
 import { ApiKeyGuard } from './common/guards/api-key.guard';
+import { ScheduleModule } from '@nestjs/schedule';
+import { DatabaseSeeder } from './seeders/DatabaseSeeder';
 
 @Module({
   imports: [
@@ -21,6 +23,7 @@ import { ApiKeyGuard } from './common/guards/api-key.guard';
     IngredientsModule,
     InventoryModule,
     RecipesModule,
+    ScheduleModule.forRoot(),
   ],
   controllers: [AppController],
   providers: [
@@ -32,7 +35,7 @@ import { ApiKeyGuard } from './common/guards/api-key.guard';
     {
       provide: 'APP_GUARD',
       useClass: ApiKeyGuard,
-    }
+    },
   ],
 })
 export class AppModule {}

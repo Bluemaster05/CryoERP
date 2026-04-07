@@ -1,5 +1,8 @@
 import 'dotenv/config';
 import { defineConfig } from '@mikro-orm/postgresql';
+import { SeedManager } from '@mikro-orm/seeder';
+
+
 
 export default defineConfig({
   host: process.env.DB_HOST,
@@ -14,5 +17,9 @@ export default defineConfig({
     connection: {
       statement_timeout: 5000,
     }
+  },
+  extensions: [SeedManager],
+  seeder: {
+    pathTs: './src/seeders'
   }
 });
