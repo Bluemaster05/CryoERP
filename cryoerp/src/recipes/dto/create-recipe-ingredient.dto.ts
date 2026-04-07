@@ -1,16 +1,16 @@
 import { IsInt, IsNumber, IsPositive, IsString, Length } from "class-validator";
-import { Ingredient } from "src/ingredients/entities/ingredient.entity";
+import { Ingredient } from "../../ingredients/entities/ingredient.entity";
 
 export class CreateRecipeIngredientDto {
     @IsPositive()
     @IsInt()
-    ingredientId: number;
+    ingredientId!: number;
 
     @IsPositive()
     @IsNumber()
-    quantity: number;
+    quantity!: number;
 
     @Length(1, 20)
     @IsString()
-    unit: string;
+    unit!: string;
 }
