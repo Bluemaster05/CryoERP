@@ -20,7 +20,8 @@
     "test:e2e": "dotenv -e .env.test -- jest --silent --config ./test/jest-e2e.json --runInBand",
     "db:schema:fresh": "mikro-orm schema:fresh --run",
     "db:debug": "mikro-orm debug",
-    "db:seed": "mikro-orm seeder:run"
+    "db:seed": "mikro-orm seeder:run",
+    "db:seed:fresh": "mikro-orm schema:fresh --seed --run"
   },
   "dependencies": {
     "@mikro-orm/cli": "6.6.9",

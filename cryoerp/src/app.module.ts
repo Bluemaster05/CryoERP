@@ -16,6 +16,7 @@ import { DatabaseSeeder } from './seeders/DatabaseSeeder';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     ConfigModule.forRoot({ isGlobal: true }),
     MikroOrmModule.forRoot(mikroOrmConfig),
     HealthModule,
@@ -23,7 +24,6 @@ import { DatabaseSeeder } from './seeders/DatabaseSeeder';
     IngredientsModule,
     InventoryModule,
     RecipesModule,
-    ScheduleModule.forRoot(),
   ],
   controllers: [AppController],
   providers: [
