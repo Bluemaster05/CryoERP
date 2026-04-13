@@ -13,6 +13,9 @@ import { RecipesModule } from './recipes/recipes.module';
 import { ApiKeyGuard } from './common/guards/api-key.guard';
 import { ScheduleModule } from '@nestjs/schedule';
 import { DatabaseSeeder } from './seeders/DatabaseSeeder';
+import { UserModule } from './user/user.module';
+import { AuthModule } from './auth/auth.module';
+import { JwtAuthGuard } from './auth/Jwt.guard';
 
 @Module({
   imports: [
@@ -24,6 +27,8 @@ import { DatabaseSeeder } from './seeders/DatabaseSeeder';
     IngredientsModule,
     InventoryModule,
     RecipesModule,
+    UserModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [
@@ -34,7 +39,7 @@ import { DatabaseSeeder } from './seeders/DatabaseSeeder';
     },
     {
       provide: 'APP_GUARD',
-      useClass: ApiKeyGuard,
+      useClass: JwtAuthGuard,
     },
   ],
 })
