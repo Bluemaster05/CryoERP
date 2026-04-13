@@ -5,6 +5,7 @@ import { UserModule } from '../user/user.module';
 import { ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule} from '@nestjs/passport';
+import { JwtStrategy } from './Jwt.strategy';
 @Module({
   imports: [
     UserModule,
@@ -17,7 +18,7 @@ import { PassportModule} from '@nestjs/passport';
       }),
     })
   ],
-  providers: [AuthService],
+  providers: [AuthService, JwtStrategy],
   controllers: [AuthController]
 })
 export class AuthModule {}

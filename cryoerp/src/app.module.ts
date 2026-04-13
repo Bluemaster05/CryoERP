@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
@@ -16,6 +16,8 @@ import { DatabaseSeeder } from './seeders/DatabaseSeeder';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/Jwt.guard';
+import { RolesGuard } from './auth/roles.guard';
+import { doubleCsrfProtection } from './csrf.config';
 
 @Module({
   imports: [
@@ -41,6 +43,17 @@ import { JwtAuthGuard } from './auth/Jwt.guard';
       provide: 'APP_GUARD',
       useClass: JwtAuthGuard,
     },
+    {
+      provide: 'APP_GUARD',
+      useClass: RolesGuard,
+    }
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(doubleCsrfProtection)
+      .exclude('api/auth/login', 'api/auth/register', 'api/auth/csrf-token')
+      .forRoutes('*');
+  }
+}
