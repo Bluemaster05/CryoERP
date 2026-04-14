@@ -21,29 +21,30 @@ export class LocationsController {
 
   @Post()
   create(@Body() createLocationDto: CreateLocationDto, @CurrentUser() user: JwtPayload) {
-    return this.locationsService.create(createLocationDto);
+    return this.locationsService.create(createLocationDto, user);
   }
 
   @Get()
   findAll(@Query() query: LocationQueryDto, @CurrentUser() user: JwtPayload) {
-    return this.locationsService.findAll(query);
+    return this.locationsService.findAll(query, user);
   }
 
   @Get(':id')
   findOne(@Param('id') id: string, @CurrentUser() user: JwtPayload) {
-    return this.locationsService.findOne(+id);
+    return this.locationsService.findOne(+id, user);
   }
 
   @Patch(':id')
   update(
     @Param('id') id: string,
     @Body() updateLocationDto: UpdateLocationDto,
+    @CurrentUser() user: JwtPayload
   ) {
-    return this.locationsService.update(+id, updateLocationDto);
+    return this.locationsService.update(+id, updateLocationDto, user);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.locationsService.remove(+id);
+  remove(@Param('id') id: string, @CurrentUser() user: JwtPayload) {
+    return this.locationsService.remove(+id, user);
   }
 }

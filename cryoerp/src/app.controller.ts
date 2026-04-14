@@ -9,12 +9,4 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
-
-  @Post('seed')
-  async seed() {
-    await this.appService.seed();
-    return {
-      message: 'Database seeded successfully',
-    };
-  }
 }

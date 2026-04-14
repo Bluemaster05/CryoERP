@@ -7,6 +7,7 @@ import { LocationsService } from '../locations/locations.service';
 import { InventoryItem } from './entities/inventory.entity';
 import { LocationSummary } from './interfaces/location-summary';
 import { raw } from '@mikro-orm/core';
+import { JwtPayload } from '../common/types/JwtPayload.interface';
 @Injectable()
 export class InventoryService {
   constructor(
@@ -15,9 +16,10 @@ export class InventoryService {
     private readonly ingredientsService: IngredientsService,
   ) { }
 
-  async create(createInventoryDto: CreateInventoryItemDto) {
+  async create(createInventoryDto: CreateInventoryItemDto, user: JwtPayload) {
     const location = await this.locationsService.findOne(
       createInventoryDto.locationId,
+      user
     );
     const ingredient = await this.ingredientsService.findOne(
       createInventoryDto.ingredientId,

@@ -2,39 +2,41 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from 
 import { RecipesService } from './recipes.service';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto';
+import { type JwtPayload } from '../common/types/JwtPayload.interface';
+import { CurrentUser } from '../common/decorators/currentUser.decorator';
 
 @Controller('recipes')
 export class RecipesController {
   constructor(private readonly recipesService: RecipesService) {}
 
   @Post()
-  create(@Body() createRecipeDto: CreateRecipeDto) {
-    return this.recipesService.create(createRecipeDto);
+  create(@Body() createRecipeDto: CreateRecipeDto, @CurrentUser() user: JwtPayload) {
+    return this.recipesService.create(createRecipeDto, user);
   }
 
   @Get()
-  findAll() {
-    return this.recipesService.findAll();
+  findAll(@CurrentUser() user: JwtPayload) {
+    return this.recipesService.findAll(user);
   }
 
   @Get('available')
-  async getAllAvailableRecipes() {
-    return this.recipesService.getAllAvailableRecipes();
+  async getAllAvailableRecipes(@CurrentUser() user: JwtPayload) {
+    return this.recipesService.getAllAvailableRecipes(user);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.recipesService.findOne(+id);
+  findOne(@Param('id') id: string, @CurrentUser() user: JwtPayload) {
+    return this.recipesService.findOne(+id, user);
   }
 
   @Get(':id/availability')
-  getAvailability(@Param('id', ParseIntPipe) id: number) {
-    return this.recipesService.getAvailablityForRecipe(+id);
+  getAvailability(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
+    return this.recipesService.getAvailablityForRecipe(+id, user);
   }
 
   @Get(':id/shopping-list')
-  async getShoppingList(@Param('id', ParseIntPipe) id: number) {
-    const availability = await this.recipesService.getAvailablityForRecipe(id);
+  async getShoppingList(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
+    const availability = await this.recipesService.getAvailablityForRecipe(+id, user);
     const filtered = availability.ingredients.filter(i => i.available < i.required);
 
     return {
@@ -54,12 +56,12 @@ export class RecipesController {
   }
 
   @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() updateRecipeDto: UpdateRecipeDto) {
-    return this.recipesService.update(id, updateRecipeDto);
+  update(@Param('id', ParseIntPipe) id: number, @Body() updateRecipeDto: UpdateRecipeDto, @CurrentUser() user: JwtPayload) {
+    return this.recipesService.update(id, updateRecipeDto, user);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.recipesService.remove(id);
+  remove(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
+    return this.recipesService.remove(id, user);
   }
 }

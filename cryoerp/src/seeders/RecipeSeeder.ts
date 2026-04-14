@@ -15,6 +15,7 @@ export class RecipeSeeder extends Seeder {
             prepTime: 10,
             cookTime: 15,
             ingredients: [],
+            user: context.adminUser,
         });
 
         context.bakedChicken = em.create(Recipe, {
@@ -26,6 +27,7 @@ export class RecipeSeeder extends Seeder {
             prepTime: 10,
             cookTime: 25,
             ingredients: [],
+            user: context.adminUser,
         });
 
         context.partySizePancakes = em.create(Recipe, {
@@ -38,6 +40,7 @@ export class RecipeSeeder extends Seeder {
             prepTime: 20,
             cookTime: 35,
             ingredients: [],
+            user: context.adminUser,
         });
 
         em.persist([context.basicPancakes, context.bakedChicken, context.partySizePancakes]);

@@ -4,6 +4,7 @@ import { IngredientSeeder } from "./IngredientSeeder";
 import { InventorySeeder } from "./InventorySeeder";
 import { LocationSeeder } from "./LocationSeeder";
 import { RecipeSeeder } from "./RecipeSeeder";
+import { UserSeeder } from "./UserSeeder";
 
 export class DatabaseSeeder extends Seeder {
 
@@ -11,6 +12,7 @@ export class DatabaseSeeder extends Seeder {
         
 
         await this.call(em, [
+            UserSeeder,
             LocationSeeder,
             IngredientSeeder,
             InventorySeeder,

@@ -7,6 +7,9 @@ import { IngredientsService } from '../ingredients/ingredients.service';
 import { RecipeIngredient } from './entities/recipe-ingredient.entity';
 import { InventoryItem } from '../inventory/entities/inventory.entity';
 import { AvailableRecipe } from './interfaces/AvailableRecipe';
+import { UserService } from '../user/user.service';
+import { JwtPayload } from '../common/types/JwtPayload.interface';
+import { User } from '../user/user.entity';
 
 @Injectable()
 export class RecipesService {
@@ -14,8 +17,9 @@ export class RecipesService {
     private readonly em: EntityManager,
     private readonly ingredientsService: IngredientsService,
   ){}
-  async create(createRecipeDto: CreateRecipeDto) {
-    const recipe = this.em.create(Recipe, {...createRecipeDto, ingredients: []});
+  async create(createRecipeDto: CreateRecipeDto, user: JwtPayload) {
+    const fetchedUser = await this.em.findOneOrFail(User, { id: user.id });
+    const recipe = this.em.create(Recipe, {...createRecipeDto, user: fetchedUser, ingredients: []});
     for (const ingredientDto of createRecipeDto.ingredients) {
       const ingredient = await this.ingredientsService.findOne(ingredientDto.ingredientId);
       const recipeIngredient = this.em.create(RecipeIngredient, { ...ingredientDto, ingredient, recipe});
@@ -25,20 +29,20 @@ export class RecipesService {
     return recipe;
   }
 
-  findAll() {
-    return this.em.find(Recipe, {}, { populate: ['ingredients', 'ingredients.ingredient'] });
+  findAll(user: JwtPayload) {
+    return this.em.find(Recipe, { user: { id: user.id } }, { populate: ['ingredients', 'ingredients.ingredient'] });
   }
 
-  async findOne(id: number) {
-    const recipe = await this.em.findOne(Recipe, id, { populate: ['ingredients', 'ingredients.ingredient'] });
+  async findOne(id: number, user: JwtPayload) {
+    const recipe = await this.em.findOne(Recipe, { id, user: { id: user.id } }, { populate: ['ingredients', 'ingredients.ingredient'] });
     if (!recipe) {
       throw new NotFoundException('Recipe not found');
     }
     return recipe;
   }
 
-  async getAvailablityForRecipe(id: number) {
-    const recipe = await this.findOne(id);
+  async getAvailablityForRecipe(id: number, user: JwtPayload) {
+    const recipe = await this.findOne(id, user);
     const ingredientIds = recipe.ingredients.getItems().map(ri => ri.ingredient.id);
     const inventoryItems = await this.em.find(InventoryItem, { ingredient: {
       $in: ingredientIds
@@ -72,7 +76,7 @@ export class RecipesService {
       }
   }
 
-  async getAllAvailableRecipes() {
+  async getAllAvailableRecipes(user: JwtPayload) {
     const results = await (this.em.createQueryBuilder(Recipe, 'r')
       .select(['r.id', 'r.name', 'r.servings', 'r.prep_time', 'r.cook_time'])
       .addSelect(raw('count(ri.id) as "ingredientCount"'))
@@ -87,8 +91,8 @@ export class RecipesService {
       return results;
   }
 
-  async update(id: number, updateRecipeDto: UpdateRecipeDto) {
-    const recipe = await this.findOne(id);
+  async update(id: number, updateRecipeDto: UpdateRecipeDto, user: JwtPayload) {
+    const recipe = await this.findOne(id, user);
     const recipeIngredients: Loaded<RecipeIngredient, never, "*", never>[] = [];
     if (updateRecipeDto.ingredients) {
       for (const ingredientDto of updateRecipeDto.ingredients) {
@@ -106,11 +110,11 @@ export class RecipesService {
     }
     await this.em.flush();
 
-    return this.findOne(id);
+    return this.findOne(id, user);
   }
 
-  async remove(id: number) {
-    const recipe = await this.findOne(id);
+  async remove(id: number, user: JwtPayload) {
+    const recipe = await this.findOne(id, user);
     await this.em.remove(recipe).flush();
   }
 }

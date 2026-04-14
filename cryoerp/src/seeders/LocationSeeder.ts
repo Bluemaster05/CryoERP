@@ -24,16 +24,19 @@ export class LocationSeeder extends Seeder {
             name: "Main Fridge",
             type: LocationType.FRIDGE,
             description: "Everyday refrigerated items",
+            user: context.adminUser,
         });
         context.pantry = em.create(Location, {
             name: "Dry Pantry",
             type: LocationType.PANTRY,
             description: "Shelf-stable dry goods",
+            user: context.adminUser,
         });
         context.freezer = em.create(Location, {
             name: "Chest Freezer",
             type: LocationType.FREEZER,
             description: "Frozen proteins and leftovers",
+            user: context.adminUser,
         });
 
         em.persist([context.fridge, context.pantry, context.freezer]);

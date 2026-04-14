@@ -14,7 +14,8 @@ export class InventoryTasksService {
     
     @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
     async handleExpiredItems() {
-        const expireditems = await this.em.find(InventoryItem, { expirationDate: { $lte: new Date() } }, { populate: ['ingredient'] })
+        const em = this.em.fork();
+        const expireditems = await em.find(InventoryItem, { expirationDate: { $lte: new Date() } }, { populate: ['ingredient'] })
         if (expireditems.length <= 0) {
             this.logger.log('No expired items found.');
             return;
@@ -28,7 +29,8 @@ export class InventoryTasksService {
 
     @Cron(CronExpression.EVERY_HOUR)
     async handleLowStockItems() {
-        const lowitems = await this.em.find(InventoryItem, { quantity: { $lte: 2 } }, { populate: ['ingredient', 'location'] })
+        const em = this.em.fork();
+        const lowitems = await em.find(InventoryItem, { quantity: { $lte: 2 } }, { populate: ['ingredient', 'location'] })
         for (const item of lowitems) {
             this.logger.warn(`Low stock item in inventory: ${item.ingredient.name} (ID: ${item.id}), quantity: ${item.quantity}`);
         }
