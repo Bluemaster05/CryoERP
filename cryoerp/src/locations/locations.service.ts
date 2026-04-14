@@ -9,12 +9,13 @@ import { EntityManager, FilterQuery, wrap } from '@mikro-orm/postgresql';
 import { Location } from './entities/location.entity';
 import { LocationQueryDto } from './dto/query-location.dto';
 import { InventoryItem } from '../inventory/entities/inventory.entity';
+import { JwtPayload } from '../common/types/JwtPayload.interface';
 
 @Injectable()
 export class LocationsService {
   constructor(private readonly em: EntityManager) {}
 
-  async create(createLocationDto: CreateLocationDto) {
+  async create(createLocationDto: CreateLocationDto, user: JwtPayload) {
     const location = this.em.create(Location, createLocationDto);
     this.em.persist(location);
     await this.em.flush();

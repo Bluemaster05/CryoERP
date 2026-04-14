@@ -12,23 +12,25 @@ import { LocationsService } from './locations.service';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { LocationQueryDto } from './dto/query-location.dto';
+import { CurrentUser } from '../common/decorators/currentUser.decorator';
+import { type JwtPayload } from '../common/types/JwtPayload.interface';
 
 @Controller('locations')
 export class LocationsController {
   constructor(private readonly locationsService: LocationsService) {}
 
   @Post()
-  create(@Body() createLocationDto: CreateLocationDto) {
+  create(@Body() createLocationDto: CreateLocationDto, @CurrentUser() user: JwtPayload) {
     return this.locationsService.create(createLocationDto);
   }
 
   @Get()
-  findAll(@Query() query: LocationQueryDto) {
+  findAll(@Query() query: LocationQueryDto, @CurrentUser() user: JwtPayload) {
     return this.locationsService.findAll(query);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: string, @CurrentUser() user: JwtPayload) {
     return this.locationsService.findOne(+id);
   }
 

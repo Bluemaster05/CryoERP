@@ -1,6 +1,7 @@
-import { Enum, PrimaryKey, Property, Entity, OneToMany, Collection } from '@mikro-orm/core';
+import { Enum, PrimaryKey, Property, Entity, OneToMany, Collection, ManyToOne } from '@mikro-orm/core';
 import { LocationType } from '../enums/location-type.enum';
 import { InventoryItem } from '../../inventory/entities/inventory.entity';
+import { User } from '../../user/user.entity';
 
 
 
@@ -26,4 +27,7 @@ export class Location {
 
   @OneToMany(() => InventoryItem, (item) => item.location)
   inventoryItems = new Collection<InventoryItem>(this);
+
+  @ManyToOne(() => User, { nullable: true })
+  user?: User;
 }

@@ -1,5 +1,6 @@
-import { Cascade, Collection, Entity, OneToMany, PrimaryKey, Property } from "@mikro-orm/core";
+import { Cascade, Collection, Entity, ManyToOne, OneToMany, PrimaryKey, Property } from "@mikro-orm/core";
 import { RecipeIngredient } from "./recipe-ingredient.entity";
+import { User } from "../../user/user.entity";
 
 @Entity()
 export class Recipe {
@@ -32,4 +33,7 @@ export class Recipe {
 
     @Property({ onUpdate: () => new Date() })
     updatedAt?: Date = new Date();
+
+    @ManyToOne(() => User, { nullable: true })
+    user?: User;
 }
