@@ -15,7 +15,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { DatabaseSeeder } from './seeders/DatabaseSeeder';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
-import { JwtAuthGuard } from './auth/Jwt.guard';
+import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard';
 import { doubleCsrfProtection } from './csrf.config';
 
@@ -53,7 +53,7 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(doubleCsrfProtection)
-      .exclude('api/auth/login', 'api/auth/register', 'api/auth/csrf-token')
+      .exclude('auth/login', 'auth/register', 'auth/csrf-token')
       .forRoutes('*');
   }
 }

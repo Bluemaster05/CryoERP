@@ -26,36 +26,37 @@ export class InventoryController {
   }
 
   @Get()
-  findAll() {
-    return this.inventoryService.findAll();
+  findAll(@CurrentUser() user: JwtPayload) {
+    return this.inventoryService.findAll(user);
   }
 
   @Get('expiring')
-  findExpiringSoon(@Query() query: QueryInventoryExpirationDto) {
+  findExpiringSoon(@Query() query: QueryInventoryExpirationDto, @CurrentUser() user: JwtPayload) {
     const days = query.days ?? 7;
-    return this.inventoryService.findExpiringSoon(days);
+    return this.inventoryService.findExpiringSoon(days, user);
   }
 
   @Get('summary')
-  getSummary() {
-    return this.inventoryService.getSummary();
+  getSummary(@CurrentUser() user: JwtPayload) {
+    return this.inventoryService.getSummary(user);
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.inventoryService.findOne(id);
+  findOne(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
+    return this.inventoryService.findOne(id, user);
   }
 
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateInventoryItemDto: UpdateInventoryItemDto,
+    @CurrentUser() user: JwtPayload
   ) {
-    return this.inventoryService.update(id, updateInventoryItemDto);
+    return this.inventoryService.update(id, updateInventoryItemDto, user);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.inventoryService.remove(id);
+  remove(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
+    return this.inventoryService.remove(id, user);
   }
 }

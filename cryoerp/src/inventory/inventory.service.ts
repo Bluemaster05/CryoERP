@@ -7,7 +7,8 @@ import { LocationsService } from '../locations/locations.service';
 import { InventoryItem } from './entities/inventory.entity';
 import { LocationSummary } from './interfaces/location-summary';
 import { raw } from '@mikro-orm/core';
-import { JwtPayload } from '../common/types/JwtPayload.interface';
+import { type JwtPayload } from '../common/types/JwtPayload.interface';
+import { CurrentUser } from '../common/decorators/currentUser.decorator';
 @Injectable()
 export class InventoryService {
   constructor(
@@ -16,7 +17,7 @@ export class InventoryService {
     private readonly ingredientsService: IngredientsService,
   ) { }
 
-  async create(createInventoryDto: CreateInventoryItemDto, user: JwtPayload) {
+  async create(createInventoryDto: CreateInventoryItemDto,user: JwtPayload) {
     const location = await this.locationsService.findOne(
       createInventoryDto.locationId,
       user
@@ -34,19 +35,22 @@ export class InventoryService {
     return inventory;
   }
 
-  async findAll() {
-    return await this.em.findAll(InventoryItem, {
+  async findAll(user: JwtPayload) {
+    return await this.em.find(InventoryItem, {
+      location: { user: { id: user.id } },
+    }, {
       populate: ['location', 'ingredient'],
     });
   }
 
-  async findExpiringSoon(days: number) {
+  async findExpiringSoon(days: number, user: JwtPayload) {
     const now = new Date();
     const soon = new Date();
     soon.setDate(now.getDate() + days);
 
     const filter: FilterQuery<InventoryItem> = {
       expirationDate: { $gte: now, $lte: soon },
+      location: { user: user.id},
     };
 
     const options: FindOptions<InventoryItem, "location" | "ingredient"> = { //make sure this is populated / this was diff than his provided code
@@ -57,7 +61,7 @@ export class InventoryService {
     return await this.em.find(InventoryItem, filter, options);
   }
 
-  async getSummary() {
+  async getSummary(user: JwtPayload) {
     const qb = this.em.createQueryBuilder(InventoryItem, 'item');
     const results: LocationSummary[] = await qb
       .select([
@@ -68,6 +72,7 @@ export class InventoryService {
         raw('SUM(CASE WHEN item.expiration_date < now() THEN 1 ELSE 0 END) AS "expiredCount"'),
       ])
       .leftJoin('item.location', 'location')
+      .where('location.user_id = ? ', [user.id])
       .groupBy([
         'location.id',
         'location.name',
@@ -78,10 +83,10 @@ export class InventoryService {
 
   }
 
-  async findOne(id: number) {
+  async findOne(id: number, user: JwtPayload) {
     const inventory = await this.em.findOne(
       InventoryItem,
-      { id },
+      { id, location: { user: user.id } },
       { populate: ['location', 'ingredient'] },
     );
     if (!inventory) {
@@ -90,10 +95,10 @@ export class InventoryService {
     return inventory;
   }
 
-  async update(id: number, updateInventoryItemDto: UpdateInventoryItemDto) {
+  async update(id: number, updateInventoryItemDto: UpdateInventoryItemDto, user: JwtPayload) {
     const inventory = await this.em.findOne(
       InventoryItem,
-      { id },
+      { id, location: { user: user.id } },
       { populate: ['location', 'ingredient'] },
     );
     if (!inventory) {
@@ -116,8 +121,8 @@ export class InventoryService {
     return inventory;
   }
 
-  async remove(id: number) {
-    const inventory = await this.findOne(id);
+  async remove(id: number, user: JwtPayload) {
+    const inventory = await this.findOne(id, user);
     this.em.remove(inventory);
     await this.em.flush();
     return `This action removes a #${id} inventory`;

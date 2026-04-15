@@ -25,18 +25,18 @@ export class RecipesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string, @CurrentUser() user: JwtPayload) {
-    return this.recipesService.findOne(+id, user);
+  findOne(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
+    return this.recipesService.findOne(id, user);
   }
 
   @Get(':id/availability')
   getAvailability(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
-    return this.recipesService.getAvailablityForRecipe(+id, user);
+    return this.recipesService.getAvailablityForRecipe(id, user);
   }
 
   @Get(':id/shopping-list')
   async getShoppingList(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: JwtPayload) {
-    const availability = await this.recipesService.getAvailablityForRecipe(+id, user);
+    const availability = await this.recipesService.getAvailablityForRecipe(id, user);
     const filtered = availability.ingredients.filter(i => i.available < i.required);
 
     return {

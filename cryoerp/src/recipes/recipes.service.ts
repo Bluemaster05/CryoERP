@@ -33,7 +33,7 @@ export class RecipesService {
     return this.em.find(Recipe, { user: { id: user.id } }, { populate: ['ingredients', 'ingredients.ingredient'] });
   }
 
-  async findOne(id: number, user: JwtPayload) {
+  async findOne(id: number, user: JwtPayload) {    
     const recipe = await this.em.findOne(Recipe, { id, user: { id: user.id } }, { populate: ['ingredients', 'ingredients.ingredient'] });
     if (!recipe) {
       throw new NotFoundException('Recipe not found');
@@ -81,6 +81,7 @@ export class RecipesService {
       .select(['r.id', 'r.name', 'r.servings', 'r.prep_time', 'r.cook_time'])
       .addSelect(raw('count(ri.id) as "ingredientCount"'))
       .join('r.ingredients', 'ri')
+      .where('r.user_id = ?', [user.id])
       .groupBy('r.id')
       .having(`count(ri.id) = sum(case when coalesce(
         (select sum(ii.quantity) from inventory_item ii

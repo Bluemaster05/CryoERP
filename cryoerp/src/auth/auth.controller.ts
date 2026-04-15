@@ -29,13 +29,13 @@ export class AuthController {
         const user = await this.authService.validateUser(loginDto.email, loginDto.password);
         const token = await this.authService.login(user);
 
-        res.cookie('access_token', token, { httpOnly: true, secure: true, sameSite: 'strict', maxAge: 30 * 60 * 1000, path: '/' });
+        res.cookie('access_token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', maxAge: 30 * 60 * 1000, path: '/' });
         return { message: 'Login successful' };
     }
 
     @Post('logout')
     logout(@Res({ passthrough: true }) res: Response) {
-        res.clearCookie('access_token', { path: '/', httpOnly: true, secure: true, sameSite: 'strict' });
+        res.clearCookie('access_token', { path: '/', httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' });
         return { message: 'Logged out' };
     }
 
