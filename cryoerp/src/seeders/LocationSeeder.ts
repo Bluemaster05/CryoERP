@@ -38,6 +38,12 @@ export class LocationSeeder extends Seeder {
             description: "Frozen proteins and leftovers",
             user: context.adminUser,
         });
+        context.freezer2 = em.create(Location, {
+            name: "Fresser",
+            type: LocationType.FREEZER,
+            description: "Frofwefwefwefwfzen proteins and leftovers",
+            user: context.adminUser,
+        });
 
         em.persist([context.fridge, context.pantry, context.freezer]);
     }

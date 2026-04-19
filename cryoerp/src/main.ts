@@ -28,12 +28,23 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('CryoERP API')
-    .setDescription('API documentation for CryoERP')
+    .setDescription('Home inventory and tracking system')
     .setVersion('1.0')
+    .addCookieAuth('access_token')
+    .addApiKey({
+      type: 'apiKey',
+      name: 'X-API-KEY',
+      in: 'header',
+    },
+      'api-Key',
+    )
     .build();
-  const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, documentFactory());
-  
+  const document = () => SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('api', app, document, {
+    jsonDocumentUrl:
+      process.env.NODE_ENV === 'develop' ? '\api-json' : undefined
+  });
+
 
   await app.listen(process.env.PORT ?? 4000);
 }

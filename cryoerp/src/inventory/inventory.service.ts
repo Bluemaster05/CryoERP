@@ -125,6 +125,6 @@ export class InventoryService {
     const inventory = await this.findOne(id, user);
     this.em.remove(inventory);
     await this.em.flush();
-    return `This action removes a #${id} inventory`;
+    return inventory;
   }
 }
