@@ -117,5 +117,6 @@ export class RecipesService {
   async remove(id: number, user: JwtPayload) {
     const recipe = await this.findOne(id, user);
     await this.em.remove(recipe).flush();
+    return recipe;
   }
 }

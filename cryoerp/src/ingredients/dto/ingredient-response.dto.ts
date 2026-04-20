@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { IngredientCategory } from "../enums/ingredient-category.enum";
 
 export class IngredientResponseDto {
@@ -27,7 +27,7 @@ export class IngredientResponseDto {
         example: "123456789012",
     })
     barcode?: string;
-    @ApiProperty({
+    @ApiPropertyOptional({
         description: "Timestamp when the ingredient was created",
         example: "2023-01-01T00:00:00.000Z",
     })

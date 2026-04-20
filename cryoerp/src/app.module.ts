@@ -18,11 +18,18 @@ import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard';
 import { doubleCsrfProtection } from './csrf.config';
+import { envValidationSchema } from './config/env.validation';
 
 @Module({
   imports: [
     ScheduleModule.forRoot(),
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({ 
+      isGlobal: true,
+      validationSchema: envValidationSchema,
+      validationOptions: {
+        abortEarly: false,
+      }
+    }),
     MikroOrmModule.forRoot(mikroOrmConfig),
     HealthModule,
     LocationsModule,

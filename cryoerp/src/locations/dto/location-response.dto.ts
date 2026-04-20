@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { LocationType } from "../enums/location-type.enum";
 import { LocationInventoryItemResponseDto } from "./location-inventoryItem-response.dto";
 
@@ -23,7 +23,7 @@ export class LocationResponseDto {
         example: "This is the main warehouse where we store most of our inventory.",
     })
     description?: string;
-    @ApiProperty({
+    @ApiPropertyOptional({
         description: "Timestamp when the location was created",
         example: "2023-01-01T00:00:00.000Z",
     })

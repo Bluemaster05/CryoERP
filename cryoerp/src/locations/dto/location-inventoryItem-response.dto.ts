@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { IngredientResponseDto } from "../../ingredients/dto/ingredient-response.dto";
 
 export class LocationInventoryItemResponseDto {
@@ -32,17 +32,17 @@ export class LocationInventoryItemResponseDto {
         example: "2023-01-01T00:00:00.000Z",
     })
     expirationDate?: Date;
-    @ApiProperty({
+    @ApiPropertyOptional({
         description: "Purchase date of the inventory item",
         example: "2023-01-01T00:00:00.000Z",
     })
     purchasedDate?: Date;
-    @ApiProperty({
+    @ApiPropertyOptional({
         description: "Additional notes about the inventory item",
         example: "This item is for the upcoming event.",
     })
     notes?: string;
-    @ApiProperty({
+    @ApiPropertyOptional({
         description: "Timestamp when the inventory item was created",
         example: "2023-01-01T00:00:00.000Z",
     })

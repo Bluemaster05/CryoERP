@@ -15,7 +15,7 @@ export class ApiKeyGuard implements CanActivate {
             return true;
         }
         const header = context.switchToHttp().getRequest().headers['x-api-key'];
-        const apiKeys = this.configService.get('API_KEYS').split(',');
+        const apiKeys = this.configService.getOrThrow('API_KEYS').split(',');
 
         if (!header || !apiKeys) {
             throw new UnauthorizedException("Get outta mey swamp you dirty ogre");
