@@ -27,18 +27,25 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   const config = new DocumentBuilder()
-    .setTitle('CryoERP API')
-    .setDescription('Home inventory and tracking system')
-    .setVersion('1.0')
-    .addCookieAuth('access_token')
-    .addApiKey({
+  .setTitle('CryoERP API')
+  .setDescription(
+    'Home grocery inventory and tracking system',
+  )
+  .setVersion('1.0')
+  .addCookieAuth(
+    'access_token',
+    { type: 'apiKey', in: 'cookie', name: 'access_token' },
+    'access_token',
+  )
+  .addApiKey(
+    {
       type: 'apiKey',
-      name: 'X-API-KEY',
+      name: 'X-API-Key',
       in: 'header',
     },
-      'api-Key',
-    )
-    .build();
+    'api-key',
+  )
+  .build();
   const document = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document, {
     jsonDocumentUrl:

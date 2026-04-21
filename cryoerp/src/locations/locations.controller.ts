@@ -15,10 +15,11 @@ import { UpdateLocationDto } from './dto/update-location.dto';
 import { LocationQueryDto } from './dto/query-location.dto';
 import { CurrentUser } from '../common/decorators/currentUser.decorator';
 import { type JwtPayload } from '../common/types/JwtPayload.interface';
-import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { LocationResponseDto } from './dto/location-response.dto';
 import { ErrorResponseDto } from '../common/dto/error-response.dto';
 
+@ApiTags('Locations')
 @Controller('locations')
 export class LocationsController {
   constructor(private readonly locationsService: LocationsService) {}

@@ -19,6 +19,9 @@ import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard';
 import { doubleCsrfProtection } from './csrf.config';
 import { envValidationSchema } from './config/env.validation';
+import { MaintenanceModule } from './maintenance/maintenance.module';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { MaintenanceInterceptor } from './maintenance/maintenance.interceptor';
 
 @Module({
   imports: [
@@ -38,6 +41,7 @@ import { envValidationSchema } from './config/env.validation';
     RecipesModule,
     UserModule,
     AuthModule,
+    MaintenanceModule,
   ],
   controllers: [AppController],
   providers: [
@@ -53,6 +57,10 @@ import { envValidationSchema } from './config/env.validation';
     {
       provide: 'APP_GUARD',
       useClass: RolesGuard,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: MaintenanceInterceptor,
     }
   ],
 })
@@ -60,7 +68,7 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
       .apply(doubleCsrfProtection)
-      .exclude('auth/login', 'auth/register', 'auth/csrf-token')
+      .exclude('auth/login', 'auth/register', 'auth/csrf-token', 'maintenance/status')
       .forRoutes('*');
   }
 }

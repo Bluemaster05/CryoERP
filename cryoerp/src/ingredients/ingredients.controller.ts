@@ -16,10 +16,11 @@ import { IngredientQueryDto } from './dto/query-ingredient.dto';
 import { Roles } from '../auth/roles.decorator';
 import { Role } from '../user/role.enum';
 import { Public } from '../common/decorators/public.decorator';
-import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { IngredientResponseDto } from './dto/ingredient-response.dto';
 import { ErrorResponseDto } from '../common/dto/error-response.dto';
 
+@ApiTags('Ingredients')
 @Controller('ingredients')
 export class IngredientsController {
   constructor(private readonly ingredientsService: IngredientsService) {}

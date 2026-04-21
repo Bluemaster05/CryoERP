@@ -8,13 +8,14 @@ import { CurrentUser } from '../common/decorators/currentUser.decorator';
 import { User } from '../user/user.entity';
 import { type Request, type Response } from 'express';
 import { generateCsrfToken } from '../csrf.config';
-import { ApiBody, ApiCookieAuth, ApiOperation, ApiProperty, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiCookieAuth, ApiOperation, ApiProperty, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserResponse } from './dto/user-response.dto';
 import { LogoutResponseDto } from './dto/logout-response.dto';
 import { LoginResponseDto } from './dto/login-response.dto';
 import { CSRFTokenResponseDto } from './dto/csrf-token-response.dto';
 import { ErrorResponseDto } from '../common/dto/error-response.dto';
 
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
     constructor(

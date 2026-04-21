@@ -4,13 +4,14 @@ import { CreateRecipeDto } from './dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto';
 import { type JwtPayload } from '../common/types/JwtPayload.interface';
 import { CurrentUser } from '../common/decorators/currentUser.decorator';
-import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { RecipeResponseDto } from './dto/recipe-response.dto';
 import { AvailableRecipeResponseDto } from './dto/available-recipe-response.dto';
 import { AvailabilityRecipeResponseDto } from './dto/availability-recipe-response.dto';
 import { ShoppingListResponseDto } from './dto/shopping-list-response.dto';
 import { ErrorResponseDto } from '../common/dto/error-response.dto';
 
+@ApiTags('Recipes')
 @Controller('recipes')
 export class RecipesController {
   constructor(private readonly recipesService: RecipesService) {}

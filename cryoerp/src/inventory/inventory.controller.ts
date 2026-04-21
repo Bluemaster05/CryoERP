@@ -15,11 +15,12 @@ import { UpdateInventoryItemDto } from './dto/update-inventory.dto';
 import { QueryInventoryExpirationDto } from './dto/query-inventory-expiration.dto';
 import { CurrentUser } from '../common/decorators/currentUser.decorator';
 import { type JwtPayload } from '../common/types/JwtPayload.interface';
-import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
+import { ApiBody, ApiCookieAuth, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { InventoryResponseDto } from './dto/inventory-response.dto';
 import { InventorySummaryResponseDto } from './dto/inventory-summary-response.dto';
 import { ErrorResponseDto } from '../common/dto/error-response.dto';
 
+@ApiTags('Inventory')
 @Controller('inventory')
 export class InventoryController {
   constructor(private readonly inventoryService: InventoryService) {}
