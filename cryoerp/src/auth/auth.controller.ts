@@ -29,6 +29,7 @@ export class AuthController {
     @ApiBody({ type: RegisterDto, description: 'The data required to register a new user' })
     @ApiResponse({ status: 201, description: 'The user that has been successfully registered.', type: UserResponse })
     @ApiResponse({ status: 400, description: 'Bad Request', type: ErrorResponseDto })
+    @ApiResponse({ status: 409, description: 'Conflict. A user with the provided email or username already exists.', type: ErrorResponseDto })
     register(@Body() registerDto: RegisterDto) {
         const user = this.userService.create(registerDto.email, registerDto.username, registerDto.password);
         return user;

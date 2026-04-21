@@ -13,7 +13,7 @@ export class MaintenanceApiKeyGuard implements CanActivate {
         const request = context.switchToHttp().getRequest();
         const apiKey = request.headers['x-api-key'];
         const expectedKey = this.configService.getOrThrow<string>('MAINTENANCE_API_KEY');
-        if (apiKey.length !== expectedKey.length) {
+        if (apiKey && apiKey.length !== expectedKey.length) {
             throw new UnauthorizedException('Invalid maintenance API key');
         }
         if (

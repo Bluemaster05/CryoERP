@@ -12,7 +12,7 @@ export class MaintenanceInterceptor implements NestInterceptor {
 
     intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
         const status = this.maintenanceService.getStatus();
-        if (status.mode === MaintenanceMode.MAINTENANCE) {
+        if (status.mode !== MaintenanceMode.MAINTENANCE) {
             return next.handle();
         }
 
